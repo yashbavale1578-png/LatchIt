@@ -98,6 +98,24 @@ export default function LatchTimeline({
     });
   };
 
+  const pendingAutomatedCount = changes.filter(
+    (c) => c.latchState === 'needs_latch' && (c.actorType === 'ai' || c.actorType === 'automation')
+  ).length;
+
+  const pendingSubtitle = (() => {
+    if (pendingCount === 0) {
+      return `Everything on this ticket (${changes.length} ${changes.length === 1 ? 'edit' : 'edits'}) has been looked over.`;
+    }
+    const noun = pendingCount === 1 ? 'edit is' : 'edits are';
+    if (pendingAutomatedCount === pendingCount) {
+      return `${pendingCount} automated ${noun} ready — press A or slide to approve.`;
+    }
+    if (pendingAutomatedCount === 0) {
+      return `${pendingCount} ${noun} ready — press A or slide to approve.`;
+    }
+    return `${pendingCount} ${noun} ready (${pendingAutomatedCount} automated) — press A or slide to approve.`;
+  })();
+
   return (
     <section aria-label="Changes to review" className="flex flex-col gap-3">
       {/* Calm plain-English header */}
@@ -107,9 +125,7 @@ export default function LatchTimeline({
             {pendingCount > 0 ? 'Waiting for your OK' : 'All changes reviewed'}
           </h2>
           <p className="text-[13px] mt-0.5 tabular-nums" style={{ color: 'var(--ink-muted)' }}>
-            {pendingCount > 0
-              ? `${pendingCount} automated ${pendingCount === 1 ? 'edit is' : 'edits are'} ready — press A or slide to approve.`
-              : `Everything on this ticket (${changes.length} ${changes.length === 1 ? 'edit' : 'edits'}) has been looked over.`}
+            {pendingSubtitle}
           </p>
         </div>
 
