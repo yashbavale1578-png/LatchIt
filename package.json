@@ -1,0 +1,18 @@
+{
+  "name": "latchit",
+  "version": "1.0.0",
+  "description": "Fast Jira for humans. Latch it before you ship it. — Atlassian Forge backend, manifest, and Rovo Agent.",
+  "main": "src/index.js",
+  "private": true,
+  "scripts": {
+    "test": "node tests/backend.test.js && node tests/contract.test.js"
+  },
+  "dependencies": {
+    "@forge/api": "^5.0.0",
+    "@forge/kvs": "^1.1.0",
+    "@forge/resolver": "^1.6.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

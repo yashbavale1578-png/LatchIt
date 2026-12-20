@@ -1,0 +1,17 @@
+@font-face {
+  font-family: 'Latchit Soft';
+  src: url('./LatchitSoft-Regular.woff2') format('woff2'),
+       url('./LatchitSoft-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Latchit Soft';
+  src: url('./LatchitSoft-Medium.woff2') format('woff2'),
+       url('./LatchitSoft-Medium.ttf') format('truetype');
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}

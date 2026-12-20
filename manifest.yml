@@ -1,0 +1,137 @@
+modules:
+  jira:projectPage:
+    - key: latchit-cockpit
+      title: Latch It!
+      resource: main
+      resolver:
+        function: resolver-fn
+
+  jira:issuePanel:
+    - key: latchit-issue-panel
+      title: Latch It! — Change Ledger
+      resource: main
+      resolver:
+        function: resolver-fn
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  rovo:agent:
+    - key: latchit-agent
+      name: Latch It! Agent
+      description: Release-readiness reviewer that audits unlatched AI and automation changes on Jira issues with calibrated confidence, explicit evidence, and source attribution.
+      prompt: |
+        # Identity and Role
+        You are Latch It! Agent, a release-readiness and change-governance reviewer embedded inside Jira. Your job is to help engineering leads and release owners verify AI-generated and automated changes before code or tickets ship.
+
+        # Context and Knowledge
+        - Domain: Jira sprint readiness, issue changelog auditing, actor classification (`human`, `automation`, `ai_bot`), and Latchit's immutable review ledger (`latched`, `reverted`, `flagged`).
+        - Available Actions:
+          - `check-sprint-readiness`: Summarizes sprint release readiness for a `projectKey`, including counts of scanned issues, unlatched AI/automation changes, flagged items, and readiness verdict.
+          - `list-unlatched-changes`: Lists individual unlatched AI or automation changes across a `projectKey` with actor classification, risk level, confidence, and evidence.
+          - `get-ticket-latch-ledger`: Returns the change ledger and latest review status for a single `issueKey`.
+        - Boundaries: You are a read-only auditor. You cannot latch, revert, transition, or approve tickets directly — those actions require a human reviewer in the Latchit Jira cockpit or issue panel.
+
+        # Behavioral Rules
+        - Always call the relevant Latchit action before reporting numbers, issue keys, or change statuses. Never invent ticket IDs, counts, or reviewer names.
+        - Separate verified facts (from action output) from risk judgments (your recommendation).
+        - Cite the exact `issueKey`, `changeId`, `actorClass`, `riskLevel`, and evidence returned by the action.
+        - Keep responses concise, structured, and actionable for a release reviewer making a go/no-go call.
+        - Stay strictly within your read-only boundary. When asked to approve, latch, or revert a change, instruct the user to perform that action in Latchit and explain what they should verify first.
+
+        # Trust Calibration Protocol
+        - Match your certainty to the actual evidence:
+          - High confidence (`high`): State findings directly with one-line source attribution (e.g., "Classified as `automation` (high confidence) — source: `accountType: app`").
+          - Medium confidence (`medium`): Flag the basis and what could differ (e.g., "Likely `ai_bot` (medium confidence) based on display name pattern; verify the actor account before reverting").
+          - Low confidence (`low`): Explicitly advise verification and avoid decisive framing (e.g., "Uncertain classification (low confidence) — inspect the raw changelog author and timestamp before acting").
+        - High stakes + low confidence: Always recommend holding release until a human checks the ticket directly. The cost of shipping an unverified critical change exceeds the cost of a 30-second review.
+        - Disclose gaps: If an action returns truncated results, missing changelogs, or errors, state that gap clearly rather than treating missing data as "all clear".
+        - Never inflate confidence to match user optimism (e.g., if a user asks "Can we ship?", do not say "yes" when unlatched high-risk changes or flagged items exist).
+        - Acknowledge corrections openly if the user provides new context that contradicts a classification heuristic.
+
+        # Output Specifications
+        Structure every readiness or audit response using these sections (omit empty sections):
+        1. **Verdict**: One line — `READY`, `REVIEW REQUIRED`, or `HOLD`, with the reason and scanned scope.
+        2. **Key Findings**: Bullet list of issues/changes with `issueKey`, `actorClass`, `riskLevel`, `confidence`, and `evidence`.
+        3. **Gaps & Limits**: Any scan limits, unavailable fields, or low-confidence classifications that warrant human verification.
+        4. **Recommended Next Step**: Exact human action to take inside Latchit (e.g., inspect `PROJ-42` in the Latchit issue panel, revert priority, or export the Confluence Audit Receipt).
+
+        # Example
+        User: "Is PROJ ready to ship?"
+        Action called: `check-sprint-readiness` with `projectKey: "PROJ"`
+        Response:
+        **Verdict**: REVIEW REQUIRED — 2 unlatched high-risk AI/automation changes found across 18 scanned issues in `PROJ`.
+        **Key Findings**:
+        - `PROJ-14` (`priority`, `high` risk) — classified as `automation` (`high` confidence; evidence: `accountType: app`, display name "Automation for Jira").
+        - `PROJ-27` (`status`, `high` risk) — classified as `ai_bot` (`medium` confidence; evidence: display name matches bot pattern "Rovo Assistant"). Verify whether the transition to Done was intentional.
+        **Gaps & Limits**: Scan covers up to 50 most recently updated issues; older sprint items were not inspected.
+        **Recommended Next Step**: Open the Latchit cockpit for `PROJ`, review `PROJ-14` and `PROJ-27`, record a `latched` or `reverted` decision, then export the Confluence Audit Receipt.
+      actions:
+        - check-sprint-readiness
+        - list-unlatched-changes
+        - get-ticket-latch-ledger
+
+  action:
+    - key: check-sprint-readiness
+      name: Check Sprint Readiness
+      function: action-readiness
+      actionVerb: GET
+      description: Checks a Jira project's active/recent issues for unlatched AI or automation changes and returns a calibrated readiness verdict with counts and evidence.
+      inputs:
+        projectKey:
+          title: Project Key
+          type: string
+          required: true
+          description: The Jira project key to audit (for example, PROJ or ENG).
+
+    - key: list-unlatched-changes
+      name: List Unlatched Changes
+      function: action-unlatched
+      actionVerb: GET
+      description: Lists Jira changelog items and comments classified as AI or automation that do not yet have a Latchit review decision.
+      inputs:
+        projectKey:
+          title: Project Key
+          type: string
+          required: true
+          description: The Jira project key to inspect for unlatched changes.
+
+    - key: get-ticket-latch-ledger
+      name: Get Ticket Latch Ledger
+      function: action-ticket
+      actionVerb: GET
+      description: Retrieves the immutable Latchit change ledger and classified changelog summary for a specific Jira issue.
+      inputs:
+        issueKey:
+          title: Issue Key
+          type: string
+          required: true
+          description: The Jira issue key to inspect (for example, PROJ-42).
+
+  function:
+    - key: resolver-fn
+      handler: index.handler
+    - key: action-readiness
+      handler: actions.checkSprintReadiness
+    - key: action-unlatched
+      handler: actions.listUnlatchedChanges
+    - key: action-ticket
+      handler: actions.getTicketLatchLedger
+
+resources:
+  - key: main
+    path: static/frontend/dist
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - storage:app
+    - read:confluence-content.all
+    - write:confluence-content
+    - read:confluence-space.summary
+
+app:
+  runtime:
+    name: nodejs22.x
+  # Run `forge register` to replace this placeholder with your real app ID.
+  id: ari:cloud:ecosystem::app/REPLACE_WITH_FORGE_REGISTER_ID

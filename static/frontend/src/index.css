@@ -1,0 +1,493 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Latchit Soft", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Latchit Soft", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* =====================================================================
+   Latchit Design System — "Paper Sky & Quiet Twilight"
+   Grounded in all 6 approved tactile paper-cut reference assets.
+   ===================================================================== */
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-canvas: #f2f2e9;
+  --bg-sidebar: #ebebe0;
+  --bg-surface: #f9f8f2;
+  --bg-surface-hover: #fdfcf7;
+  --bg-subtle: #e7e7dc;
+  --bg-knob: #f6f2e7;
+  --bg-knob-approved: #f6f2e7;
+  --bg-tab-pill: #f6f2e7;
+  --border-tab-pill: rgba(42, 54, 61, 0.08);
+  --shadow-tab-pill: 0 3px 8px rgba(34, 48, 56, 0.16), 0 1px 2px rgba(34, 48, 56, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  /* Recessed capsule wells (Assets #1, #2, #3, #4) */
+  --sky-well: #bbd2dd;
+  --sky-well-top: #a7c3d3;
+  --sage-well: #b2c9ba;
+  --sage-well-top: #9cb8a6;
+  --cloud-back: #dce8ee;
+  --cloud-front: #f5f2e9;
+  --hill-back: #b7ccb8;
+  --hill-front: #97b59a;
+  --sun-gold: #f8cd71;
+  --sun-glow: rgba(248, 205, 113, 0.42);
+  --star-color: rgba(255, 255, 255, 0);
+
+  /* Ink & contrast (>= 4.5:1 WCAG AA everywhere) */
+  --ink-primary: #2a363d;
+  --ink-secondary: #4f606a;
+  --ink-muted: #607079;
+  --ink-on-well: #37515f;
+  --ink-on-sage-well: #314e44;
+  --ink-on-knob: #2a363d;
+  --ink-on-tab-pill: #26333b;
+
+  /* Calm semantic accents (10% rule, never neon) */
+  --accent-sage: #4a7360;
+  --accent-sage-soft: rgba(74, 115, 96, 0.12);
+  --accent-ochre: #9c6429;
+  --accent-ochre-soft: rgba(184, 125, 59, 0.14);
+  --accent-clay: #a4524c;
+  --accent-clay-soft: rgba(164, 82, 76, 0.11);
+  --accent-slate: #436882;
+  --accent-slate-soft: rgba(67, 104, 130, 0.12);
+
+  /* Whisper borders & tactile paper-cut shadows */
+  --line-hairline: rgba(42, 54, 61, 0.085);
+  --line-strong: rgba(42, 54, 61, 0.14);
+  --shadow-well: inset 0 2px 6px rgba(42, 62, 74, 0.16), inset 0 -1px 2px rgba(255, 255, 255, 0.35), 0 1px 0 rgba(255, 255, 255, 0.72);
+  --shadow-knob: 0 3px 8px rgba(34, 48, 56, 0.18), 0 1px 2px rgba(34, 48, 56, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --shadow-card: 0 4px 14px rgba(42, 52, 48, 0.065), 0 1px 2px rgba(42, 52, 48, 0.045);
+  --shadow-card-active: 0 8px 22px rgba(42, 54, 61, 0.095), 0 2px 5px rgba(42, 54, 61, 0.055);
+  --shadow-modal: 0 24px 60px rgba(34, 46, 52, 0.18), 0 4px 14px rgba(34, 46, 52, 0.08);
+  --backdrop: rgba(42, 54, 61, 0.24);
+
+  /* Diff calm tones */
+  --diff-from-bg: rgba(164, 82, 76, 0.09);
+  --diff-from-ink: #8e3f39;
+  --diff-to-bg: rgba(74, 115, 96, 0.10);
+  --diff-to-ink: #345c49;
+
+  --focus-ring: #4a7360;
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-wave: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #1d262e;
+  --bg-sidebar: #182028;
+  --bg-surface: #26313c;
+  --bg-surface-hover: #2d3a46;
+  --bg-subtle: #202a33;
+  --bg-knob: #d4dee7;
+  --bg-knob-approved: #e0eae6;
+  --bg-tab-pill: #0d1319;
+  --border-tab-pill: rgba(230, 236, 241, 0.16);
+  --shadow-tab-pill: 0 3px 10px rgba(4, 7, 11, 0.65), 0 1px 2px rgba(4, 7, 11, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  /* Recessed starry night & moonlit pine wells */
+  --sky-well: #151e28;
+  --sky-well-top: #0f1720;
+  --sage-well: #47645f;
+  --sage-well-top: #38514c;
+  --cloud-back: #263442;
+  --cloud-front: #334352;
+  --hill-back: #4d6b64;
+  --hill-front: #3c5751;
+  --sun-gold: #e8c16f;
+  --sun-glow: rgba(232, 193, 111, 0.28);
+  --star-color: rgba(230, 238, 246, 0.88);
+
+  /* Moonlit silver ink (>= 4.5:1 WCAG AA everywhere) */
+  --ink-primary: #e6ecf1;
+  --ink-secondary: #adbbc7;
+  --ink-muted: #93a3b1;
+  --ink-on-well: #d7e1ea;
+  --ink-on-sage-well: #e6f0ec;
+  --ink-on-knob: #1f2b35;
+  --ink-on-tab-pill: #f0f5f9;
+
+  /* Softened nocturnal accents */
+  --accent-sage: #86b6a0;
+  --accent-sage-soft: rgba(134, 182, 160, 0.16);
+  --accent-ochre: #e4b66f;
+  --accent-ochre-soft: rgba(228, 182, 111, 0.15);
+  --accent-clay: #de8d87;
+  --accent-clay-soft: rgba(222, 141, 135, 0.15);
+  --accent-slate: #94b7d0;
+  --accent-slate-soft: rgba(148, 183, 208, 0.14);
+
+  /* Whisper edges & soft nocturnal depth */
+  --line-hairline: rgba(230, 236, 241, 0.085);
+  --line-strong: rgba(230, 236, 241, 0.14);
+  --shadow-well: inset 0 2px 7px rgba(8, 12, 17, 0.58), inset 0 -1px 2px rgba(255, 255, 255, 0.04), 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-knob: 0 3px 10px rgba(7, 11, 16, 0.52), 0 1px 2px rgba(7, 11, 16, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  --shadow-card: 0 4px 16px rgba(8, 12, 17, 0.28), 0 1px 2px rgba(8, 12, 17, 0.22);
+  --shadow-card-active: 0 10px 26px rgba(6, 10, 14, 0.38), 0 2px 6px rgba(6, 10, 14, 0.28);
+  --shadow-modal: 0 28px 68px rgba(4, 8, 12, 0.58), 0 4px 18px rgba(4, 8, 12, 0.35);
+  --backdrop: rgba(10, 15, 21, 0.56);
+
+  --diff-from-bg: rgba(222, 141, 135, 0.14);
+  --diff-from-ink: #f0aba6;
+  --diff-to-bg: rgba(134, 182, 160, 0.15);
+  --diff-to-ink: #a8d4bf;
+
+  --focus-ring: #94b7d0;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--line-hairline);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+  }
+
+  /* Subtle paper grain warmth in light mode (whisper soft, zero distraction) */
+  :root[data-theme="light"] body {
+    background-image: radial-gradient(circle at 20% 0%, rgba(187, 210, 221, 0.22), transparent 46%),
+      radial-gradient(circle at 88% 100%, rgba(178, 201, 186, 0.18), transparent 48%);
+  }
+
+  :root[data-theme="dark"] body {
+    background-image: radial-gradient(circle at 82% 8%, rgba(71, 100, 95, 0.18), transparent 45%),
+      radial-gradient(circle at 14% 96%, rgba(38, 54, 68, 0.28), transparent 52%);
+  }
+
+  ::selection {
+    background-color: var(--accent-sage-soft);
+    color: var(--ink-primary);
+  }
+
+  button,
+  select,
+  input,
+  textarea {
+    font-family: inherit;
+    touch-action: manipulation;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* =====================================================================
+   Circular Waterwave Theme Transition (View Transitions API)
+   Spreads outward like a calm circular ripple from the Day/Night toggle.
+   ===================================================================== */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* Optional soft shimmering ring synced with the circular waterwave */
+.theme-ripple-ring {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 9999px;
+  z-index: 9999;
+  transform: translate(-50%, -50%) scale(0);
+  border: 2px solid rgba(187, 210, 221, 0.55);
+  box-shadow: 0 0 28px rgba(187, 210, 221, 0.28);
+  animation: waterwaveRing 720ms var(--ease-wave) forwards;
+}
+
+:root[data-theme="dark"] .theme-ripple-ring {
+  border-color: rgba(215, 225, 234, 0.35);
+  box-shadow: 0 0 28px rgba(134, 182, 160, 0.22);
+}
+
+@keyframes waterwaveRing {
+  0% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(0.02);
+  }
+  70% {
+    opacity: 0.32;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Utilities */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+.font-mono-tech {
+  font-family: "Latchit Soft", var(--font-sans);
+  font-variant-ligatures: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile Paper Surfaces */
+.paper-card {
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--line-hairline);
+}
+
+.paper-card-hover {
+  transition: transform 180ms var(--ease-out-strong), box-shadow 180ms var(--ease-out-strong), background-color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .paper-card-hover:hover {
+    background: var(--bg-surface-hover);
+    box-shadow: var(--shadow-card-active);
+    transform: translateY(-1px);
+  }
+}
+
+.paper-well {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--sky-well-top) 0%, var(--sky-well) 100%);
+  box-shadow: var(--shadow-well);
+  border: 1px solid var(--line-well);
+}
+
+.paper-well-sage {
+  background: linear-gradient(180deg, var(--sage-well-top) 0%, var(--sage-well) 100%);
+}
+
+.paper-knob {
+  background: var(--bg-knob);
+  box-shadow: var(--shadow-knob);
+}
+
+.paper-tab-pill {
+  background: var(--bg-tab-pill);
+  border: 1px solid var(--border-tab-pill);
+  box-shadow: var(--shadow-tab-pill);
+}
+
+/* Emil Kowalski tactile button press */
+.press-feedback {
+  transition:
+    transform 140ms var(--ease-out-strong),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 160ms ease;
+}
+
+.press-feedback:active:not(:disabled) {
+  transform: scale(0.965);
+}
+
+/* Calm state-change micro-feedback */
+@keyframes calmApprovePulse {
+  0% {
+    background-color: var(--accent-sage-soft);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.anim-latch {
+  animation: calmApprovePulse 460ms var(--ease-out-strong);
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawerIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.anim-modal {
+  animation: modalIn 190ms var(--ease-out-strong) both;
+}
+
+.anim-drawer {
+  animation: drawerIn 240ms var(--ease-out-strong) both;
+}
+
+.anim-toast {
+  animation: toastIn 200ms var(--ease-out-strong) both;
+}
+
+/* Circular waterwave reveal & spotlight ripples for one-time welcome tour */
+@keyframes onboardingCircleIn {
+  0% {
+    clip-path: circle(0% at 50% 50%);
+  }
+  100% {
+    clip-path: circle(150% at 50% 50%);
+  }
+}
+
+.onboarding-wave-bg {
+  animation: onboardingCircleIn 640ms var(--ease-wave) both;
+}
+
+.onboarding-entry-ripple {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 140vmax;
+  height: 140vmax;
+  border-radius: 9999px;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  border: 2px solid var(--sky-well);
+  box-shadow: 0 0 40px rgba(187, 210, 221, 0.35);
+  animation: waterwaveRing 860ms var(--ease-wave) forwards;
+}
+
+.tour-spot-ripple {
+  position: fixed;
+  border-radius: 9999px;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.5);
+  border: 2px solid var(--accent-sage);
+  opacity: 0;
+  animation: tourSpotWave 760ms var(--ease-wave) forwards;
+}
+
+@keyframes tourSpotWave {
+  0% {
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.22);
+  }
+}
+
+/* Gentle reduced-motion respect */
+@keyframes reducedFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Respect both OS prefers-reduced-motion and in-app Extra calm motion toggle */
+:root[data-motion="reduced"] .anim-modal,
+:root[data-motion="reduced"] .anim-drawer,
+:root[data-motion="reduced"] .anim-toast,
+:root[data-motion="reduced"] .anim-latch {
+  animation: reducedFade 160ms ease both;
+}
+
+:root[data-motion="reduced"] .paper-card-hover:hover,
+:root[data-motion="reduced"] .press-feedback:active:not(:disabled) {
+  transform: none;
+}
+
+:root[data-motion="reduced"] .theme-ripple-ring,
+:root[data-motion="reduced"] .onboarding-entry-ripple,
+:root[data-motion="reduced"] .tour-spot-ripple {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-modal,
+  .anim-drawer,
+  .anim-toast,
+  .anim-latch {
+    animation: reducedFade 160ms ease both;
+  }
+  .paper-card-hover:hover,
+  .press-feedback:active:not(:disabled) {
+    transform: none;
+  }
+  .theme-ripple-ring,
+  .onboarding-entry-ripple,
+  .tour-spot-ripple {
+    display: none;
+  }
+  .onboarding-wave-bg {
+    animation: reducedFade 180ms ease both;
+  }
+}

@@ -1,0 +1,26 @@
+Latch It! — Proprietary License & Asset Copyright Notice
+Copyright (c) 2026 Yash Arun Bavale & Vinay Kumar S (RV University, Bangalore).
+All Rights Reserved.
+
+1. PROPRIETARY ASSETS (NOT OPEN SOURCE)
+The following assets distributed with Latch It! are exclusively owned by the
+copyright holders and may NOT be extracted, copied, redistributed, sublicensed,
+reverse-engineered, or reused in any other project, app, website, or product
+without prior written permission:
+  - The "Latchit Soft" custom font kit (LatchitSoft-Regular, LatchitSoft-Medium,
+    and companion CSS files)
+  - All original synthesized Web Audio notification sound designs (sounds.js,
+    including the "Calm" and "Crisp" sound profiles)
+  - The "Two-Cloud Clasp" logo, favicon, and custom Paper Sky / Quiet Twilight
+    artwork and welcome illustrations
+  - Brand name "Latch It!", product design system tokens, and original copy
+
+2. THIRD-PARTY OPEN-SOURCE COMPONENTS
+Third-party libraries installed via npm (including React, Vite, Tailwind CSS,
+Lucide Icons, and Atlassian Forge SDK packages) remain governed by their
+respective upstream licenses (MIT, Apache-2.0, etc.).
+
+3. DISCLAIMER
+Provided "AS IS" without warranty of any kind. See EULA.md, TERMS.md,
+PRIVACY.md, and SECURITY.md for full terms. This template is not formal legal
+advice; consult a qualified attorney before commercial Marketplace distribution.
