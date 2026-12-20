@@ -24,7 +24,7 @@ export default function QueuePane({
 
   return (
     <aside
-      className="w-full max-h-[38vh] md:max-h-none md:w-[348px] lg:w-[374px] shrink-0 flex flex-col min-h-0 border-b md:border-b-0 md:border-r"
+      className="w-full max-h-[38vh] md:max-h-none md:w-[272px] lg:w-[316px] xl:w-[356px] shrink-0 flex flex-col min-h-0 border-b md:border-b-0 md:border-r"
       style={{ backgroundColor: 'var(--bg-sidebar)', borderColor: 'var(--line-hairline)' }}
     >
       {/* Asset #4 — Recessed Paper-Cut Segmented Pill Switcher */}

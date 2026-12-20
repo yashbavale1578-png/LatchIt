@@ -2,6 +2,7 @@ modules:
   jira:projectPage:
     - key: latchit-cockpit
       title: Latch It!
+      layout: blank
       resource: main
       resolver:
         function: resolver-fn

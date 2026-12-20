@@ -12,7 +12,7 @@ import {
   translateToJql,
   resetDemoData,
 } from './bridge.js';
-import { TwoCloudLogo, DayNightToggle, WellCloudsBackdrop } from './components/PaperAssets.jsx';
+import { TwoCloudLogo, DayNightToggle, WellCloudsBackdrop, AllCaughtUpDiorama } from './components/PaperAssets.jsx';
 import QueuePane from './components/QueuePane.jsx';
 import IssueDetail from './components/IssueDetail.jsx';
 import CommandPalette from './components/CommandPalette.jsx';
@@ -462,12 +462,12 @@ export default function App() {
         style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--line-hairline)' }}
       >
         {/* Left: Asset #6 Two-Cloud Clasp Logo + clean wordmark */}
-        <div className="flex items-center gap-3 min-w-0">
-          <TwoCloudLogo size={36} isDark={isDark} closed={sprintTotals.waiting === 0} />
-          <div className="flex items-center gap-2 min-w-0">
+        <div className="flex items-center gap-2.5 shrink-0">
+          <TwoCloudLogo size={34} isDark={isDark} closed={sprintTotals.waiting === 0} />
+          <div className="flex items-center gap-2 shrink-0">
             <span
               translate="no"
-              className="text-[17px] font-medium tracking-[-0.015em]"
+              className="text-[16.5px] font-medium tracking-[-0.015em] whitespace-nowrap"
               style={{ color: 'var(--ink-primary)' }}
             >
               Latch It!
@@ -489,7 +489,7 @@ export default function App() {
           data-tour="search"
           onClick={() => setPaletteOpen(true)}
           aria-label="Search tasks (Ctrl+K)"
-          className="paper-well hidden md:flex items-center justify-between gap-3 h-[42px] w-full max-w-[340px] pl-4 pr-1 rounded-full press-feedback"
+          className="paper-well hidden md:flex items-center justify-between gap-2 h-[40px] flex-1 min-w-[140px] max-w-[300px] pl-3.5 pr-1 rounded-full press-feedback"
         >
           <WellCloudsBackdrop isDark={isDark} variant="wide" />
           <span
@@ -585,6 +585,22 @@ export default function App() {
         >
           Preparing your calm workspace…
         </div>
+      ) : mode === 'cockpit' && issues.length === 0 ? (
+        /* Single calm centered empty state when Jira project has 0 tasks (no duplicate dioramas!) */
+        <main
+          className="flex-1 min-h-0 flex items-center justify-center p-8"
+          style={{ backgroundColor: 'var(--bg-canvas)' }}
+        >
+          <div className="paper-card rounded-[24px] px-10 py-10 max-w-[420px] flex flex-col items-center text-center gap-4">
+            <AllCaughtUpDiorama isDark={isDark} size={136} />
+            <h2 className="text-[20px] font-medium tracking-[-0.015em]" style={{ color: 'var(--ink-primary)' }}>
+              All caught up!
+            </h2>
+            <p className="text-[14px] leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
+              No Jira work items in this project yet. Create a task in Jira (or ask Rovo to edit one) and it will appear here for calm review.
+            </p>
+          </div>
+        </main>
       ) : (
         <div className="flex-1 min-h-0 flex flex-col md:flex-row">
           {mode === 'cockpit' && (
