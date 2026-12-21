@@ -13,7 +13,7 @@
 [![Zero External Servers](https://img.shields.io/badge/Privacy-Zero%20External%20Servers-436882?style=flat-square)](PRIVACY.md)
 [![License: Proprietary Assets](https://img.shields.io/badge/Assets-All%20Rights%20Reserved-9c6429?style=flat-square)](LICENSE)
 
-[**What It Does**](#-what-it-does) · [**Architecture**](#%EF%B8%8F-architecture) · [**Quick Start**](#%EF%B8%8F-quick-start) · [**Rovo Agent**](#-rovo-agent) · [**Security & Legal**](#-security--legal) · [**Team**](#-team)
+[**Watch Demo**](https://youtu.be/nXdNOibvIi4) · [**Install in Jira**](https://bit.ly/Atlassianinstall) · [**Codegeist 2026**](https://codegeist2026.devpost.com/) · [**What It Does**](#-what-it-does) · [**Architecture**](#%EF%B8%8F-architecture) · [**Quick Start**](#%EF%B8%8F-quick-start) · [**Rovo Agent**](#-rovo-agent) · [**Security & Legal**](#-security--legal) · [**Team**](#-team)
 
 </div>
 
